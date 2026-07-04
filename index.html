@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamentos de Bases de Datos - Clase 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+  <div class="presentation-container">
+    
+    <section class="slide active" id="slide-0">
+      <div class="card cover-card">
+        <div class="badge">Unidad 3</div>
+        <h1 class="main-title">Fundamentos de<br><span class="highlight-blue">Bases de Datos</span></h1>
+        <hr class="divider">
+        <div class="cover-info">
+          <p><strong>Computación III</strong> | Sexto Comercial</p>
+          <p>Liceo Cristiano de Estudios Avanzados Elim</p>
+          <p class="profesor">Prof. Emerson Sec</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-1">
+      <div class="card">
+        <h2 class="slide-title">¿Qué es una Base de Datos?</h2>
+        <div class="content-grid">
+          <div class="info-box primary-box">
+            <h3>📖 Definición</h3>
+            <p>Es un conjunto de datos estructurado y almacenado de forma sistemática para facilitar su uso. Permite consultar, actualizar y gestionar información de forma eficiente por varios usuarios.</p>
+          </div>
+          <div class="info-box secondary-box">
+            <h3>💡 Ejemplo Cotidiano</h3>
+            <p>Cuando el cajero del banco ingresa tu número de cuenta y en un segundo aparecen todos tus movimientos y saldos. <strong>Eso es una base de datos en acción.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-2">
+      <div class="card">
+        <h2 class="slide-title">El Problema de los <span class="highlight-red">Archivos Aislados</span></h2>
+        <p class="lead-text">Históricamente, cada departamento (Ventas, Bodega, Contabilidad) guardaba su propio archivo de Excel. Esto genera graves problemas:</p>
+        <ul class="big-list">
+          <li>❌ <strong>Copias desactualizadas:</strong> Si un cliente cambia de teléfono, ¿quién actualiza los 3 archivos?</li>
+          <li>❌ <strong>Sin versión oficial:</strong> Cada persona tiene "su" versión y nadie sabe cuál es la correcta.</li>
+          <li>❌ <strong>Trabajo duplicado:</strong> Empleados ingresando los mismos datos sin saberlo.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-3">
+      <div class="card alert-card">
+        <h2 class="slide-title text-red">El Caos Crece</h2>
+        <p class="lead-text">Imagina una empresa con 100 empleados. Si cada uno guarda su propio archivo, el control es imposible.</p>
+        <div class="icon-grid">
+          <div class="icon-item">
+            <span class="emoji">📂</span>
+            <p><strong>Multiplicación:</strong> Cientos de versiones circulando.</p>
+          </div>
+          <div class="icon-item">
+            <span class="emoji">🚫</span>
+            <p><strong>Incompatibilidad:</strong> Diferentes formatos mezclados.</p>
+          </div>
+          <div class="icon-item">
+            <span class="emoji">🙈</span>
+            <p><strong>Cambios Invisibles:</strong> Las correcciones no se comparten.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-4">
+      <div class="card">
+        <h2 class="slide-title">La <span class="highlight-blue">Redundancia</span> de Datos</h2>
+        <div class="info-box warning-box">
+          <h3>⚠️ ¿Qué es?</h3>
+          <p>Ocurre cuando el <strong>mismo dato</strong> aparece almacenado en múltiples lugares al mismo tiempo.</p>
+        </div>
+        <br>
+        <p class="lead-text"><strong>Consecuencias:</strong></p>
+        <ul class="big-list">
+          <li><strong>Inconsistencia:</strong> Si olvidas actualizar un archivo, los datos se contradicen.</li>
+          <li><strong>Decisiones Incorrectas:</strong> Gerencia toma decisiones basadas en reportes viejos.</li>
+          <li><strong>Desperdicio:</strong> Ocupa espacio de almacenamiento innecesario.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-5">
+      <div class="card">
+        <h2 class="slide-title">La Solución: <span class="highlight-green">Centralización</span></h2>
+        <p class="lead-text">Un repositorio <strong>único</strong> donde toda la empresa se conecta.</p>
+        <div class="content-grid">
+          <div class="check-item">✅ <strong>Dato Único Verdadero:</strong> Adiós a las versiones duplicadas.</div>
+          <div class="check-item">✅ <strong>Tiempo Real:</strong> Si alguien cambia un dato, todos lo ven.</div>
+          <div class="check-item">✅ <strong>Control de Acceso:</strong> Se define qué puede ver cada usuario.</div>
+          <div class="check-item">✅ <strong>Seguridad:</strong> Respaldos automáticos centralizados.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-6">
+      <div class="card">
+        <h2 class="slide-title">El SGBD (Gestor de Base de Datos)</h2>
+        <p class="lead-text">Es el <strong>software intermediario</strong> que organiza y controla el acceso a los datos. Los humanos no tocan los datos directamente, usan el SGBD.</p>
+        <div class="sgbd-logos">
+          <div class="sgbd-brand">🐘 PostgreSQL</div>
+          <div class="sgbd-brand">🗄️ SQL Server</div>
+          <div class="sgbd-brand">🐬 MySQL</div>
+          <div class="sgbd-brand">🔴 Oracle</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-7">
+      <div class="card">
+        <h2 class="slide-title">¿Por qué importa en tu carrera?</h2>
+        <div class="content-grid">
+          <div class="info-box accountant-box">
+            <h3>📊 Para Peritos Contadores</h3>
+            <p>Sistemas de facturación, planillas (IGSS), control de inventarios automatizado y portales de la SAT. Todo funciona con Bases de Datos.</p>
+          </div>
+          <div class="info-box secretary-box">
+            <h3>📅 Para Secretariado</h3>
+            <p>Sistemas ERP (SAP, Odoo), gestión de agendas corporativas, y administración masiva de carteras de clientes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-8">
+      <div class="card task-card">
+        <h2 class="slide-title text-white">✏️ Hoja de Trabajo (Clase 1)</h2>
+        <p class="text-white">Responde en tu cuaderno con tus propias palabras:</p>
+        <ol class="task-list">
+          <li>¿Qué es una base de datos y cuáles son sus elementos clave?</li>
+          <li>¿Qué problemas ocurren al usar archivos de Excel separados por departamento?</li>
+          <li>Explica qué es la "redundancia de datos" con un ejemplo de oficina.</li>
+          <li>Menciona tres Gestores (SGBD) utilizados en las empresas reales.</li>
+          <li>Describe un escenario real de tu futura profesión donde usarás obligatoriamente una Base de Datos.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-9">
+      <div class="card finish-card">
+        <h2 class="slide-title text-green">✅ Resumen de Hoy</h2>
+        <ul class="big-list">
+          <li>Las bases de datos estructuran la información.</li>
+          <li>Los archivos sueltos causan <strong>redundancia e inconsistencia</strong>.</li>
+          <li>La solución es la <strong>centralización</strong>.</li>
+          <li>El <strong>SGBD</strong> es el motor que protege y administra los datos.</li>
+        </ul>
+        <hr class="divider">
+        <h3 class="next-class">Próxima Clase: Normalización y Relaciones 🚀</h3>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <button id="btnPrev" class="nav-btn" disabled>◀ Anterior</button>
+    <span id="slideCounter" class="counter">1 / 10</span>
+    <button id="btnNext" class="nav-btn">Siguiente ▶</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
